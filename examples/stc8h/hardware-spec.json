@@ -1,0 +1,7 @@
+{
+  "constraints": [
+    {"id": "PWR-01", "ref": "U1", "pin": "3", "net": "+5V", "source": "构造样例中的模块 DC+ 引脚标识"},
+    {"id": "PWR-02", "ref": "U1", "pin": "4", "net": "GND", "source": "构造样例中的模块 DC− 引脚标识"}
+  ],
+  "open_questions": []
+}
