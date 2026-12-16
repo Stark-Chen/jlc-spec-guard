@@ -46,6 +46,7 @@ python skills/jlc-spec-guard/scripts/verify.py hardware-spec.json --session proj
 
 ## 参考
 
+- 14 项 AI 编程技能在需求澄清、验收和项目维护中的用法。[借鉴的工作方法](docs/workflow-practices.md)
 - 赛事的开源交付、功能演示与模型兼容要求。[比赛官网](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)
 - 需求追问、规格与验证工作流。[Matt Pocock 的 Skills](https://github.com/mattpocock/skills)
 - 从实际工程读取网表、核对原理图与 PCB、将踩坑沉淀为规则。[KiCad PCB Workflow](https://github.com/hminhphi/kicad-pcb-workflow)
