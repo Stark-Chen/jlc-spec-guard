@@ -4,6 +4,7 @@ __pycache__/
 
 # Local user requirements and EDA sources
 hardware-spec*.json
+hardware-spec.handoff.json.*
 !skills/jlc-spec-guard/assets/hardware-spec.schema.json
 *.eprj3
 *.esch2
