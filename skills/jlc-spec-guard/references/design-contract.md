@@ -6,6 +6,7 @@
 | --- | --- |
 | `goal` | 用户想实现的用途和使用场景 |
 | `requirements` | 已确认要求。每项包含 `id`、`requirement`、`source` 和 `acceptance`。把待用户确认的建议放进 `open_questions` |
+| `reference_projects` | 可选。记录立创开源平台上用于启发讨论的项目，包含项目名、作者、链接、相关做法及其适用差异。参考项目不代表已验证设计，也不自动成为需求 |
 | `open_questions` | 待确认事项。每项包含 `question`、`affects` 和布尔值 `blocking` |
 | `handoff` | 下游可开展的工作及开始前应补齐的资料 |
 
@@ -29,6 +30,7 @@
       "blocking": true
     }
   ],
+  "reference_projects": [],
   "handoff": "按供电切换要求比较方案，取得电池规格后再确定充电参数"
 }
 ```
