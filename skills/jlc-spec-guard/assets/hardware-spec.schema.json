@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "先问再画 · 设计需求书 v2",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 2
+    },
+    "goal": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "conflict",
+        "draft",
+        "ready"
+      ]
+    },
+    "intents": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "requirement": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "delegated",
+              "evidence"
+            ]
+          },
+          "acceptance": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "covers": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "requirement",
+          "source",
+          "basis",
+          "acceptance",
+          "covers"
+        ]
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "affects": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "blocking": {
+            "type": "boolean"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "conflict",
+              "risk",
+              "missing",
+              "proposal"
+            ]
+          },
+          "covers": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        },
+        "required": [
+          "question",
+          "affects",
+          "blocking",
+          "kind",
+          "covers"
+        ]
+      }
+    },
+    "reference_projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "author": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://oshwhub[.]com/[^/?#\\s]+/[^/?#\\s]+$"
+          },
+          "evidence": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          },
+          "observation": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "difference": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "name",
+          "author",
+          "url",
+          "evidence",
+          "observation",
+          "difference"
+        ]
+      }
+    },
+    "retired_intents": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "retired_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "resolved": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": {"type": "string", "pattern": "\\S"},
+          "reason": {"type": "string", "pattern": "\\S"}
+        },
+        "required": ["question", "reason"]
+      }
+    },
+    "reviewed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "reason"
+        ]
+      }
+    },
+    "handoff": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "version",
+    "goal",
+    "status",
+    "intents",
+    "requirements",
+    "open_questions",
+    "handoff"
+  ]
+}

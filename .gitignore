@@ -1,3 +1,12 @@
 __pycache__/
 *.py[cod]
 .venv/
+
+# Local user requirements and EDA sources
+hardware-spec*.json
+!skills/jlc-spec-guard/assets/hardware-spec.schema.json
+*.eprj3
+*.esch2
+*.epcb2
+*.epro
+*.epro2

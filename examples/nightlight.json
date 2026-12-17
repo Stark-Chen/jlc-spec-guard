@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "goal": "Type-C 小夜灯，接线边充边亮，拔线继续亮",
+  "status": "draft",
+  "intents": [
+    "5 V 供电",
+    "边充边亮",
+    "拔线继续亮"
+  ],
+  "requirements": [
+    {
+      "id": "USB-01",
+      "requirement": "Type-C 固定 5 V 取电，仅供电",
+      "source": "用户确认输入条件",
+      "basis": "confirmed",
+      "acceptance": "接入符合约定供电能力的 5 V 电源，正反插均可点亮，无需数据连接。",
+      "covers": [
+        "5 V 供电"
+      ]
+    },
+    {
+      "id": "PWR-01",
+      "requirement": "拔线后切到电池供电，肉眼看不到闪烁",
+      "source": "用户确认切换体验",
+      "basis": "confirmed",
+      "acceptance": "电池电量充足，接线亮灯时拔线，观察切换瞬间无可见闪烁，灯继续亮。",
+      "covers": [
+        "拔线继续亮"
+      ],
+      "depends_on": [
+        "USB-01"
+      ]
+    }
+  ],
+  "open_questions": [
+    {
+      "kind": "missing",
+      "question": "最高亮度时也必须给未充满的电池净充电，还是允许调暗后再充？",
+      "affects": "决定供电与亮度预算。需明确输入电流、亮度档位、电芯允许的充电条件及观察时长。",
+      "blocking": true,
+      "covers": [
+        "边充边亮"
+      ]
+    }
+  ],
+  "reference_projects": [],
+  "handoff": "先确认亮度和电池规格。若要求净充电，在允许充电的电量和温度范围内，按约定档位与时长测电池端净充入量，同时确认灯亮。"
+}
